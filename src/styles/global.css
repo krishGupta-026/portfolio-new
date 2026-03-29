@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:      rgba(8, 13, 20, 0.82);
+  --bg2:     rgba(13, 21, 32, 0.85);
+  --bg3:     rgba(17, 26, 39, 0.88);
+  --card-bg: rgba(15, 28, 46, 0.80);
+  --border:  rgba(0, 229, 255, 0.12);  
+  --cyan: #00e5ff;
+  --cyan-dim: #00b8cc;
+  --white: #ffffff;
+  --gray: #8899aa;
+}
+
+.about, .projects, .skills, .contact {
+  backdrop-filter: blur(2px);
+  background: rgba(8, 13, 20, 0.92);  /* more opaque = dots less visible */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── KEYFRAME ANIMATIONS ─────────────────────────── */
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceScroll {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+
+@keyframes gradMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── PAGE-LOAD ANIMATIONS ────────────────────────── */
+
+.nav-animate { animation: slideDown  0.7s cubic-bezier(.22,1,.36,1) both; }
+.hero-left   { animation: slideRight 0.9s 0.2s cubic-bezier(.22,1,.36,1) both; }
+.hero-right  { animation: slideLeft  0.9s 0.3s cubic-bezier(.22,1,.36,1) both; }
+
+/* ─── SCROLL-REVEAL ───────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.75s cubic-bezier(.22,1,.36,1),
+              transform 0.75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible        { opacity: 1; transform: none; }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 0.75s cubic-bezier(.22,1,.36,1),
+              transform 0.75s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.visible   { opacity: 1; transform: none; }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 0.75s cubic-bezier(.22,1,.36,1),
+              transform 0.75s cubic-bezier(.22,1,.36,1);
+}
+.reveal-right.visible  { opacity: 1; transform: none; }
+
+/* stagger children inside a .stagger wrapper */
+.stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.stagger > *:nth-child(2) { transition-delay: 0.15s; }
+.stagger > *:nth-child(3) { transition-delay: 0.25s; }
+.stagger > *:nth-child(4) { transition-delay: 0.35s; }
+
+/* ─── SHARED SECTION LABELS ───────────────────────── */
+
+.section-label {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--cyan);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 60px;
+  line-height: 1.15;
+}
+
+.section-title .accent { color: var(--cyan); }
+
+/* ─── SHARED BUTTONS ──────────────────────────────── */
+
+.btn-primary {
+  background: var(--cyan);
+  color: #000;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--cyan-dim); transform: scale(1.04); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.btn-secondary:hover { border-color: var(--white); transform: scale(1.04); }
+
+/* ─── FOOTER ──────────────────────────────────────── */
+
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 24px 60px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+/* ─── MOBILE MENU OVERLAY ─────────────────────────── */
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 99;
+  background: var(--bg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--cyan); }
+.mobile-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+
+@media (max-width: 900px) {
+  footer { padding: 20px 24px; }
+}
