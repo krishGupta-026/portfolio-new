@@ -51,7 +51,7 @@ const contactStyle = `
   .form-group textarea { min-height: 130px; }
 
   .btn-send {
-    width: 100%; background: var(--cyan); color: #000; border: none;
+    width: 50%; background: var(--cyan); color: #000; border: none;
     padding: 15px; border-radius: 10px; font-weight: 800; font-size: 1rem;
     cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
     font-family: 'Syne', sans-serif; transition: background 0.2s, transform 0.15s;
